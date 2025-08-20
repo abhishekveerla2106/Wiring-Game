@@ -1,0 +1,360 @@
+:root{
+  --bg: #0b1020;
+  --panel: #151b2e;
+  --accent: #5ea5ff;
+  --ok: #27c27e;
+  --warn: #ffb020;
+  --danger: #ff5e78;
+  --muted: #9aa3b2;
+  --text: #e9eef8;
+}
+
+*{ box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% -10%, #1a2444 0%, var(--bg) 60%);
+}
+
+/* App shell */
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top HUD */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Buttons */
+.btn {
+  background: linear-gradient(180deg, #2a355b, #1b2240);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .15s ease, background .2s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.badge {
+  padding: 6px 10px;
+  background: #223;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Center card container */
+.center {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.card {
+  width: min(980px, 92vw);
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  border-radius: 22px;
+  padding: 22px;
+}
+
+/* Map */
+.map {
+  display: grid;
+  gap: 16px;
+}
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 16px;
+}
+.level-tile {
+  background: linear-gradient(180deg, #202846, #1a213d);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 18px;
+  border-radius: 16px;
+  min-height: 160px;
+  display: grid;
+  align-content: space-between;
+}
+.level-title { font-weight: 700; font-size: 18px; }
+.locked { opacity: .6; filter: grayscale(.3); }
+.tile-actions { display: flex; justify-content: space-between; align-items: center; }
+
+/* XP Bar */
+.xp {
+  width: 100%;
+  background: #0e1326;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.xp-fill {
+  height: 18px;
+  background: linear-gradient(90deg, #2dd4bf, #60a5fa);
+  transition: width .4s ease;
+}
+.xp-label {
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 6px;
+}
+
+/* Username modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.55);
+  display: grid; place-items: center;
+  z-index: 50;
+}
+
+.modal {
+  width: min(420px, 92vw);
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: popIn .25s ease;
+}
+
+.modal h2 {
+  margin: 0 0 14px;
+  font-size: 1.4rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.modal input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0c1226;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text);
+  font-size: 1rem;
+  margin-bottom: 18px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.modal input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 6px rgba(94,165,255,.5);
+  outline: none;
+}
+
+.modal .actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modal .btn {
+  flex: 1;
+  font-weight: 600;
+  padding: 12px 0;
+  border-radius: 10px;
+}
+
+/* Small pop-in animation */
+@keyframes popIn {
+  from { transform: scale(.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Levels common */
+.level-wrap {
+  display: grid;
+  gap: 16px;
+}
+.level-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Wiring board */
+.board {
+  position: relative;
+  background: #0e1530;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 20px;
+  min-height: 420px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.board-col { display: grid; gap: 12px; }
+.socket, .plug {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px;
+  background: #111836;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+}
+.pin {
+  width: 16px; height: 16px; border-radius: 999px; background: #999;
+  outline: 2px solid rgba(255,255,255,.12);
+}
+.plug[draggable="true"] { cursor: grab; }
+.drop-ok { outline: 2px dashed rgba(255,255,255,.2); }
+.line-svg {
+  position: absolute; inset: 0; pointer-events: none;
+}
+
+/* Procedure order */
+.steps { display: grid; gap: 10px; }
+.step-row {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 10px;
+  background: #111836; border: 1px solid rgba(255,255,255,0.08);
+  padding: 12px; border-radius: 12px;
+}
+.step-row .arrows button { margin-left: 6px; }
+/* Username modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.55);
+  display: grid; place-items: center;
+  z-index: 50;
+}
+
+.modal {
+  width: min(420px, 92vw);
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: popIn .25s ease;
+}
+
+.modal h2 {
+  margin: 0 0 14px;
+  font-size: 1.4rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.modal input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0c1226;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text);
+  font-size: 1rem;
+  margin-bottom: 18px;
+}
+
+.modal .actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+/* Make pins a bit larger and clickable */
+.pin {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #999;
+  outline: 2px solid rgba(255,255,255,.12);
+}
+
+/* Give sockets a little “target” feel when droppable */
+.drop-ok {
+  box-shadow: 0 0 0 2px rgba(94,165,255,.28) inset;
+}
+.board {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: #111827;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.board-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+}
+
+.pin {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+.socket-pin {
+  background: gray;
+}
+
+.line-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20; /* always on top */
+}
+
+/* Ensure wires are above background */
+#wiresCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;  /* above background */
+}
+
+/* Keep question box above wires but not covering all */
+.question-box {
+  position: relative;
+  z-index: 3; /* above wires */
+  background: rgba(255, 255, 255, 0.8); /* semi-transparent */
+  padding: 16px;
+  border-radius: 12px;
+}
+.board {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+
+.board-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+}
+
+.line-svg {
+  pointer-events: none; /* ✅ lets dragging still work */
+}
